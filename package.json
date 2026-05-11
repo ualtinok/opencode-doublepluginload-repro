@@ -1,0 +1,16 @@
+{
+  "name": "opencode-doublepluginload-repro",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "description": "Minimal reproducer for OpenCode plugin double-load with isolated globals",
+  "license": "MIT",
+  "oc-plugin": [
+    "server"
+  ],
+  "scripts": {
+    "clean-log": "rm -f \"${TMPDIR:-/tmp}/dup-plugin-repro.log\"",
+    "show-log": "cat \"${TMPDIR:-/tmp}/dup-plugin-repro.log\""
+  }
+}
