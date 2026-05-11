@@ -55,7 +55,33 @@ ergonomics for what should be a single-process plugin contract.
 
 ## How to reproduce
 
-### 1. Add this plugin to your OpenCode config
+### Docker one-command repro
+
+The Dockerfile builds an isolated image with OpenCode and this repository copied
+to `/repro`. It writes a minimal config containing exactly one plugin:
+
+```jsonc
+{
+  "plugin": [
+    "file:///repro"
+  ]
+}
+```
+
+Run:
+
+```bash
+docker build -t opencode-doublepluginload-repro .
+docker run --rm opencode-doublepluginload-repro
+```
+
+The container starts OpenCode briefly, prints `/tmp/dup-plugin-repro.log`, and
+exits successfully only when it sees at least two `MODULE LOAD` lines with
+different `mod_nonce` values.
+
+### Manual repro
+
+#### 1. Add this plugin to your OpenCode config
 
 ```jsonc
 // ~/.config/opencode/opencode.jsonc
@@ -68,7 +94,7 @@ ergonomics for what should be a single-process plugin contract.
 
 (Adjust path to wherever you cloned this repo.)
 
-### 2. Clear the log
+#### 2. Clear the log
 
 ```bash
 rm -f "${TMPDIR:-/tmp}/dup-plugin-repro.log"
@@ -76,12 +102,12 @@ rm -f "${TMPDIR:-/tmp}/dup-plugin-repro.log"
 bun run clean-log
 ```
 
-### 3. Start OpenCode
+#### 3. Start OpenCode
 
 Open OpenCode in any project. No additional commands required — duplicate
 load happens at plugin init.
 
-### 4. Read the log
+#### 4. Read the log
 
 ```bash
 cat "${TMPDIR:-/tmp}/dup-plugin-repro.log"
